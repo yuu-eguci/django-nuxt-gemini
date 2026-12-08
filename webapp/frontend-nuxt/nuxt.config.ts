@@ -1,6 +1,7 @@
+import type { NuxtConfig } from '@nuxt/types'
 import colors from 'vuetify/es5/util/colors'
 
-export default {
+const config: NuxtConfig = {
   // Disable server-side rendering: https://go.nuxtjs.dev/ssr-mode
   ssr: false,
 
@@ -52,8 +53,9 @@ export default {
 
   // Axios module configuration: https://go.nuxtjs.dev/config-axios
   axios: {
-    // Workaround to avoid enforcing hard-coded localhost:3000: https://github.com/nuxt-community/axios-module/issues/308
-    baseURL: process.env.BASE_URL || 'http://localhost:8001/'
+    // NOTE: API の呼び出し先は env の API_URL で指定します。 (local.env を参照してください。)
+    //       @nuxtjs/axios も API_URL を baseURL として読むので、名前をそろえています。
+    baseURL: process.env.API_URL || 'http://localhost:8001/'
   },
 
   // Vuetify module configuration: https://go.nuxtjs.dev/config-vuetify
@@ -83,3 +85,5 @@ export default {
     host: '0.0.0.0' // default: localhost
   }
 }
+
+export default config

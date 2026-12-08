@@ -76,12 +76,14 @@
   </v-row>
 </template>
 
-<script>
-export default {
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
   name: 'IndexPage',
   async mounted () {
     try {
-      const { data } = await this.$axios.get('api/v1/foo')
+      const { data } = await this.$axios.get('api/app/foo')
       // eslint-disable-next-line no-console
       console.info({ data })
     } catch (error) {
@@ -89,5 +91,5 @@ export default {
       console.error({ error })
     }
   }
-}
+})
 </script>
